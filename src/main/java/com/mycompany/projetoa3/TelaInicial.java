@@ -11,7 +11,7 @@ import java.sql.Connection; // Para o teste de conexão existente
 public class TelaInicial extends JFrame {
 
     public TelaInicial() {
-        setTitle("Bem Vindo ao Sistema Financeiro"); // Título mais informativo
+        setTitle("SpendLess - Bem-vindo"); // Título mais informativo
         setSize(400, 300); // Tamanho um pouco maior para melhor visualização
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null); // Centraliza na tela
@@ -42,7 +42,7 @@ public class TelaInicial extends JFrame {
 
         // Título "BEM VINDO"
         JLabel lblTitulo = new JLabel("SPEND LESS", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 32)); // Fonte maior e moderna
+        lblTitulo.setFont(EstiloVisual.fonte(Font.BOLD, 32)); // Fonte maior e moderna
         lblTitulo.setForeground(Color.WHITE); // Cor do texto
         lblTitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
         painelConteudo.add(lblTitulo);
@@ -104,7 +104,7 @@ public class TelaInicial extends JFrame {
     }
 
     private void personalizarBotao(JButton botao, Color background, Color foreground) {
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 16)); // Fonte maior para os botões
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 16)); // Fonte maior para os botões
         botao.setBackground(background);
         botao.setForeground(foreground);
         botao.setFocusPainted(false);
@@ -164,7 +164,8 @@ public class TelaInicial extends JFrame {
                 ex.printStackTrace();
             }
         }
-        
+        EstiloVisual.aplicarFontePadrao();
+
         SwingUtilities.invokeLater(() -> {
             new TelaInicial().setVisible(true);
         });

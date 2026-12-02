@@ -1,5 +1,6 @@
 package com.mycompany.projetoa3.telas.adm;
 
+import com.mycompany.projetoa3.EstiloVisual;
 import com.mycompany.projetoa3.EstiloBotao;
 import com.mycompany.projetoa3.Usuario;
 import com.mycompany.projetoa3.ConexaoDB; // Usado para interagir com o banco
@@ -29,7 +30,7 @@ public class TelaGerenciarUsuarios extends JPanel {
 
         // Título
         JLabel titulo = new JLabel("Gerenciar Usuários", SwingConstants.CENTER);
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        titulo.setFont(EstiloVisual.fonte(Font.BOLD, 24));
         titulo.setForeground(Color.WHITE);
         titulo.setBorder(new EmptyBorder(0, 0, 20, 0));
         add(titulo, BorderLayout.NORTH);
@@ -45,7 +46,7 @@ public class TelaGerenciarUsuarios extends JPanel {
             BorderFactory.createLineBorder(Color.GRAY), "Dados do Usuário (Edição)",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
             javax.swing.border.TitledBorder.DEFAULT_POSITION,
-            new Font("Segoe UI", Font.BOLD, 14), Color.LIGHT_GRAY
+            EstiloVisual.fonte(Font.BOLD, 14), Color.LIGHT_GRAY
         ));
         
         GridBagConstraints gbc = new GridBagConstraints();
@@ -132,9 +133,10 @@ public class TelaGerenciarUsuarios extends JPanel {
         // Eventos
         carregarUsuarios();
 
-        tabelaUsuarios.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
+        tabelaUsuarios.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting()) {
+                return;
+            }
                 int linhaSelecionada = tabelaUsuarios.getSelectedRow();
                 if (linhaSelecionada != -1) {
                     String cpf = (String) modeloTabela.getValueAt(linhaSelecionada, 0);
@@ -149,17 +151,16 @@ public class TelaGerenciarUsuarios extends JPanel {
                         btnExcluir.setEnabled(true);
                     }
                 }
-            }
         });
     }
     
     private void personalizarLabel(JLabel label) {
-        label.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        label.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         label.setForeground(Color.LIGHT_GRAY);
     }
 
     private void personalizarTextField(JTextField textField) {
-        textField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        textField.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         textField.setBackground(new Color(60, 63, 65));
         textField.setForeground(Color.WHITE);
         textField.setCaretColor(Color.WHITE);
@@ -170,7 +171,7 @@ public class TelaGerenciarUsuarios extends JPanel {
     }
     
     private void personalizarBotaoAcao(JButton botao, Color corFundo) {
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 12));
         botao.setBackground(corFundo);
         botao.setForeground(Color.WHITE);
         botao.setFocusPainted(false);
@@ -196,7 +197,7 @@ public class TelaGerenciarUsuarios extends JPanel {
     }
 
     private void configurarTabela() {
-        tabelaUsuarios.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tabelaUsuarios.setFont(EstiloVisual.fonte(Font.PLAIN, 13));
         tabelaUsuarios.setRowHeight(25);
         tabelaUsuarios.setGridColor(Color.GRAY);
         tabelaUsuarios.setBackground(new Color(55, 55, 55));
@@ -204,12 +205,7 @@ public class TelaGerenciarUsuarios extends JPanel {
         tabelaUsuarios.setSelectionBackground(new Color(70, 130, 180));
         tabelaUsuarios.setSelectionForeground(Color.WHITE);
 
-        JTableHeader header = tabelaUsuarios.getTableHeader();
-        header.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        header.setBackground(new Color(60, 63, 65));
-        header.setForeground(Color.BLACK); // o visual Nimbus pinta o cabeçalho com fundo claro (igual às telas de Gastos e Renda)
-        header.setReorderingAllowed(false);
-        header.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        EstiloVisual.estilizarCabecalho(tabelaUsuarios, new Color(60, 63, 65));
         
         // Esconder coluna CPF se preferir, mas é o identificador principal
         // tabelaUsuarios.getColumnModel().getColumn(0).setMaxWidth(100); 

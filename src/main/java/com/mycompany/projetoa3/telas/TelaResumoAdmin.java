@@ -1,5 +1,6 @@
 package com.mycompany.projetoa3.telas;
 
+import com.mycompany.projetoa3.EstiloVisual;
 import com.mycompany.projetoa3.telas.gasto.Gasto;
 import com.mycompany.projetoa3.telas.gasto.GastoDAO;
 import com.mycompany.projetoa3.telas.renda.Renda;
@@ -32,7 +33,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 public class TelaResumoAdmin extends JPanel{
-    private final DecimalFormat df = new DecimalFormat("R$ #,##0.00");
+    private final DecimalFormat df = new DecimalFormat("R$ #,##0.00", java.text.DecimalFormatSymbols.getInstance(new java.util.Locale("pt", "BR")));
     private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM");
     
     
@@ -58,13 +59,13 @@ public class TelaResumoAdmin extends JPanel{
         painelSuperior.setOpaque(false);
         
         lblDataAtual = new JLabel("DATA: " + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        lblDataAtual.setFont(new Font("SansSerif", Font.BOLD, 16));
+        lblDataAtual.setFont(EstiloVisual.fonte(Font.BOLD, 16));
         lblDataAtual.setForeground(Color.WHITE);
         painelSuperior.add(lblDataAtual, BorderLayout.WEST);
         
         txtFiltroCpf = new JTextField();
         txtFiltroCpf.setToolTipText("Digite o CPF para filtrar");
-        txtFiltroCpf.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        txtFiltroCpf.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
         txtFiltroCpf.setColumns(10);
         txtFiltroCpf.setMaximumSize(txtFiltroCpf.getPreferredSize()); // Evita esticar
 
@@ -72,7 +73,7 @@ public class TelaResumoAdmin extends JPanel{
 
 
         JButton btnAtualizar = new JButton("Atualizar");
-        btnAtualizar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        btnAtualizar.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
         btnAtualizar.setToolTipText("Recarregar informações financeiras");
         // Estilização simples para o botão de atualizar
         btnAtualizar.setBackground(new Color(90, 90, 90));
@@ -118,7 +119,7 @@ public class TelaResumoAdmin extends JPanel{
         ));
 
         JLabel lblTituloTransacoes = new JLabel("TRANSAÇÕES", SwingConstants.CENTER);
-        lblTituloTransacoes.setFont(new Font("SansSerif", Font.BOLD, 18));
+        lblTituloTransacoes.setFont(EstiloVisual.fonte(Font.BOLD, 18));
         lblTituloTransacoes.setForeground(Color.WHITE);
         coluna.add(lblTituloTransacoes, BorderLayout.NORTH);
 
@@ -130,7 +131,8 @@ public class TelaResumoAdmin extends JPanel{
         };
         
     JTable tabelaUltimasTransacoes = new JTable(modeloUltimasTransacoes);
-    tabelaUltimasTransacoes.setFont(new Font("SansSerif", Font.PLAIN, 12));
+    tabelaUltimasTransacoes.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
+    EstiloVisual.estilizarCabecalho(tabelaUltimasTransacoes, new Color(60, 63, 65));
     tabelaUltimasTransacoes.setRowHeight(20);
     tabelaUltimasTransacoes.setOpaque(false); 
     tabelaUltimasTransacoes.setShowGrid(false);
@@ -166,7 +168,7 @@ public class TelaResumoAdmin extends JPanel{
             // Coluna 3: Valor
             else if (column == 3 && value instanceof Number) {
                 double val = ((Number) value).doubleValue(); // Converte para double
-                setText(String.format("R$ %.2f", val));      // Formata o valor
+                setText(EstiloVisual.moeda(val));      // Formata o valor
                 // Define cor baseada no valor
                 setForeground(val < 0 ? new Color(255, 100, 100) : new Color(100, 255, 100)); // Vermelho ou Verde
 

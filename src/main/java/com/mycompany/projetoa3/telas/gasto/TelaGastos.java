@@ -1,6 +1,7 @@
 package com.mycompany.projetoa3.telas.gasto;
 
 // import java.sql.Date; // Não é usado diretamente aqui, mas pode ser em Gasto.java
+import com.mycompany.projetoa3.EstiloVisual;
 import com.mycompany.projetoa3.Categoria; // Usado para obter nome da categoria se não vier no Gasto
 import com.mycompany.projetoa3.CategoriaDAO; // Usado para obter nome da categoria se não vier no Gasto
 import java.awt.BorderLayout;
@@ -68,18 +69,13 @@ public class TelaGastos extends JPanel {
         tabelaGastos = new JTable(modeloTabela);
         tabelaGastos.setBackground(new Color(45, 45, 45));
         tabelaGastos.setRowHeight(25); // Altura da linha
-        tabelaGastos.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        tabelaGastos.setFont(EstiloVisual.fonte(Font.PLAIN, 13));
         tabelaGastos.setGridColor(new Color(220,220,220)); // Cor da grade mais suave
         tabelaGastos.setFillsViewportHeight(true); // Para que a tabela preencha a altura do scrollpane
         tabelaGastos.setAutoCreateRowSorter(true); // Habilita ordenação padrão ao clicar no header
 
         // Personalizar cabeçalho da tabela
-        JTableHeader header = tabelaGastos.getTableHeader();
-        header.setFont(new Font("SansSerif", Font.BOLD, 14));
-        header.setBackground(new Color(70, 130, 180)); // Azul aço (cor de exemplo para gastos)
-        header.setForeground(Color.BLACK);
-        header.setReorderingAllowed(false); // Impede que o usuário reordene as colunas
-        header.setBorder(BorderFactory.createEmptyBorder(5,5,5,5)); // Padding no header
+        EstiloVisual.estilizarCabecalho(tabelaGastos, new Color(70, 130, 180));
 
 
         // Renderer customizado para zebrado, formatação de data/valor e cores
@@ -99,7 +95,7 @@ public class TelaGastos extends JPanel {
                 setHorizontalAlignment(SwingConstants.LEFT); // Alinhamento padrão à esquerda
 
                 if (column == 3 && value instanceof Number) { // Coluna "Valor"
-                    setText(String.format("R$ %.2f", ((Number) value).doubleValue()));
+                    setText(EstiloVisual.moeda(((Number) value).doubleValue()));
                     c.setForeground(Color.RED); // Gastos em vermelho
                     setHorizontalAlignment(SwingConstants.RIGHT);
                 } else if (column == 1 && value instanceof java.util.Date) { // Coluna "Data"
@@ -160,7 +156,7 @@ public class TelaGastos extends JPanel {
     }
     
     private void personalizarBotao(JButton botao, Color corFundo, Color corBorda) {
-        botao.setFont(new Font("SansSerif", Font.BOLD, 12));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 12));
         botao.setBackground(corFundo);
         botao.setForeground(Color.WHITE);
         botao.setFocusPainted(false);

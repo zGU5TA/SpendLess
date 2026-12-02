@@ -1,5 +1,6 @@
 package com.mycompany.projetoa3.telas; // Certifique-se que o pacote está correto
 
+import com.mycompany.projetoa3.EstiloVisual;
 import com.mycompany.projetoa3.ConexaoDB;
 import com.mycompany.projetoa3.SessaoUsuario;
 import com.mycompany.projetoa3.TelaInicial;
@@ -34,7 +35,7 @@ public class TelaPerfil extends JPanel {
         JPanel painelTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER));
         painelTitulo.setOpaque(false);
         JLabel lblTitulo = new JLabel("Meu Perfil");
-        lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        lblTitulo.setFont(EstiloVisual.fonte(Font.BOLD, 28));
         lblTitulo.setForeground(Color.WHITE);
         painelTitulo.add(lblTitulo);
         add(painelTitulo, BorderLayout.NORTH);
@@ -47,7 +48,7 @@ public class TelaPerfil extends JPanel {
                         BorderFactory.createLineBorder(Color.GRAY), "Informações Pessoais",
                         javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
                         javax.swing.border.TitledBorder.DEFAULT_POSITION,
-                        new Font("Segoe UI", Font.BOLD, 16), Color.LIGHT_GRAY
+                        EstiloVisual.fonte(Font.BOLD, 16), Color.LIGHT_GRAY
                 ),
                 new EmptyBorder(25, 25, 25, 25)
         ));
@@ -57,8 +58,8 @@ public class TelaPerfil extends JPanel {
         gbc.gridy = 0;
         gbc.anchor = GridBagConstraints.WEST;
         gbc.insets = new Insets(10, 10, 10, 10);
-        Font labelFont = new Font("Segoe UI", Font.BOLD, 16);
-        Font valueFont = new Font("Segoe UI", Font.PLAIN, 16);
+        Font labelFont = EstiloVisual.fonte(Font.BOLD, 16);
+        Font valueFont = EstiloVisual.fonte(Font.PLAIN, 16);
         Color labelColor = Color.LIGHT_GRAY;
         Color valueColor = Color.WHITE;
 
@@ -212,7 +213,7 @@ public class TelaPerfil extends JPanel {
     }
     
     private void personalizarBotao(JButton botao, Color background, Color foreground) {
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 14));
         botao.setBackground(background);
         botao.setForeground(foreground);
         botao.setFocusPainted(false);

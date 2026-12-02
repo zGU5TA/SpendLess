@@ -27,7 +27,7 @@ public class Navegacao extends JFrame {
         this.cpfUsuario = cpfUsuario;
         this.tipoUsuario = tipoUsuario;
 
-        setTitle("Sistema Financeiro Pessoal"); // Título mais descritivo
+        setTitle("SpendLess"); // Título mais descritivo
         setSize(800, 600); // Tamanho inicial um pouco maior
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -109,7 +109,7 @@ public class Navegacao extends JFrame {
                 // else nomeUsuario = "Usuário"; // Fallback
                 nomeUsuario = "Usuário"; // Fallback simples
             }
-            labelSaudacao.setText(gerarSaudacao() + ", " + nomeUsuario + "!");
+            labelSaudacao.setText(gerarSaudacao() + ", " + EstiloVisual.primeiroNome(nomeUsuario) + "!");
         }
     }
 
@@ -138,7 +138,7 @@ public class Navegacao extends JFrame {
         labelSaudacao = new JLabel(); // Inicializa o label
         atualizarSaudacao(); // Define o texto inicial da saudação
 
-        labelSaudacao.setFont(new Font("Segoe UI", Font.BOLD, 18)); // Fonte um pouco maior e moderna
+        labelSaudacao.setFont(EstiloVisual.fonte(Font.BOLD, 18)); // Fonte um pouco maior e moderna
         labelSaudacao.setForeground(new Color(220, 220, 220)); // Cor do texto mais clara
         painelSaudacao.add(labelSaudacao);
         barra.add(painelSaudacao, BorderLayout.WEST);
@@ -172,7 +172,7 @@ public class Navegacao extends JFrame {
     private JButton criarBotao(String nome) {
         JButton botao = new JButton(nome);
         botao.setFocusPainted(false);
-        botao.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        botao.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         botao.setBackground(new Color(75, 78, 80)); // Cor de fundo do botão
         botao.setForeground(Color.WHITE); // Cor do texto do botão
         botao.setPreferredSize(new Dimension(110, 40)); // Tamanho do botão

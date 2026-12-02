@@ -19,7 +19,7 @@ public class TelaEntrar extends JFrame {
     private JPasswordField senhaField;
 
     public TelaEntrar() {
-        setTitle("Entrar no Sistema"); 
+        setTitle("SpendLess - Entrar"); 
         setSize(450, 380); // Altura pode precisar de pequeno ajuste
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null); 
@@ -49,7 +49,7 @@ public class TelaEntrar extends JFrame {
 
         // Título "ENTRAR"
         JLabel lblTitulo = new JLabel("ENTRAR", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 30)); 
+        lblTitulo.setFont(EstiloVisual.fonte(Font.BOLD, 30)); 
         lblTitulo.setForeground(Color.WHITE);
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -154,13 +154,13 @@ public class TelaEntrar extends JFrame {
 
     private JLabel criarLabel(String texto) {
         JLabel label = new JLabel(texto);
-        label.setFont(new Font("Segoe UI", Font.PLAIN, 15)); 
+        label.setFont(EstiloVisual.fonte(Font.PLAIN, 15)); 
         label.setForeground(Color.LIGHT_GRAY);
         return label;
     }
 
     private void personalizarCampoTexto(JTextField campo) {
-        campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        campo.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         campo.setBackground(new Color(60, 63, 65));
         campo.setForeground(Color.WHITE);
         campo.setCaretColor(Color.WHITE);
@@ -171,7 +171,7 @@ public class TelaEntrar extends JFrame {
     }
 
     private void personalizarBotao(JButton botao, Color background, Color foreground, Dimension preferredSize) {
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 14)); 
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 14)); 
         botao.setBackground(background);
         botao.setForeground(foreground);
         botao.setFocusPainted(false);

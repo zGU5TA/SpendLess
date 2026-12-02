@@ -16,7 +16,7 @@ public class TelaEdicao extends JFrame {
     public TelaEdicao(String cpfUsuario) {
         this.cpfUsuario = cpfUsuario;
 
-        setTitle("Editar Dados");
+        setTitle("SpendLess - Editar dados");
         setSize(350, 250);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

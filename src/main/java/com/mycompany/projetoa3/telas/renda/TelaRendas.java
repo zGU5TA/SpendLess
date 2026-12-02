@@ -1,6 +1,7 @@
 package com.mycompany.projetoa3.telas.renda;
 
 
+import com.mycompany.projetoa3.EstiloVisual;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -62,16 +63,11 @@ public class TelaRendas extends JPanel {
         tabelaRendas = new JTable(modeloTabela);
         tabelaRendas.setBackground(new Color(45, 45, 45));
         tabelaRendas.setRowHeight(25);
-        tabelaRendas.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        tabelaRendas.setFont(EstiloVisual.fonte(Font.PLAIN, 13));
         tabelaRendas.setGridColor(new Color(220,220,220));
         tabelaRendas.setFillsViewportHeight(true);
 
-        JTableHeader header = tabelaRendas.getTableHeader();
-        header.setFont(new Font("SansSerif", Font.BOLD, 14));
-        header.setBackground(new Color(34, 139, 34)); // Verde floresta
-        header.setForeground(Color.BLACK);
-        header.setReorderingAllowed(false);
-        header.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        EstiloVisual.estilizarCabecalho(tabelaRendas, new Color(34, 139, 34));
 
         DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer() {
             @Override
@@ -89,7 +85,7 @@ public class TelaRendas extends JPanel {
                 setHorizontalAlignment(SwingConstants.LEFT);
 
                 if (column == 3 && value instanceof Number) { // Coluna Valor
-                    setText(String.format("R$ %.2f", ((Number) value).doubleValue()));
+                    setText(EstiloVisual.moeda(((Number) value).doubleValue()));
                     c.setForeground(new Color(0, 200, 0)); // Verde escuro para valor da renda
                     setHorizontalAlignment(SwingConstants.RIGHT);
                 } else if (column == 1 && value instanceof java.util.Date) { // Coluna Data
@@ -147,7 +143,7 @@ public class TelaRendas extends JPanel {
     }
     
    private void personalizarBotao(JButton botao, Color corFundo, Color corBorda) {
-        botao.setFont(new Font("SansSerif", Font.BOLD, 12));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 12));
         botao.setBackground(corFundo);
         botao.setForeground(Color.WHITE);
         botao.setFocusPainted(false);

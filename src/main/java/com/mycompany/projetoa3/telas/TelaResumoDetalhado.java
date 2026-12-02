@@ -1,5 +1,6 @@
 package com.mycompany.projetoa3.telas;
 
+import com.mycompany.projetoa3.EstiloVisual;
 import com.mycompany.projetoa3.telas.gasto.Gasto;
 import com.mycompany.projetoa3.telas.gasto.GastoDAO;
 import com.mycompany.projetoa3.telas.renda.Renda;
@@ -41,7 +42,7 @@ import java.util.stream.Collectors;
 public class TelaResumoDetalhado extends JPanel {
 
     private final String cpfUsuario;
-    private final DecimalFormat df = new DecimalFormat("R$ #,##0.00");
+    private final DecimalFormat df = new DecimalFormat("R$ #,##0.00", java.text.DecimalFormatSymbols.getInstance(new java.util.Locale("pt", "BR")));
     private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM");
     private final SimpleDateFormat sdfAnoMes = new SimpleDateFormat("yyyy-MM");
 
@@ -77,12 +78,12 @@ public class TelaResumoDetalhado extends JPanel {
         painelSuperior.setOpaque(false);
         
         lblDataAtual = new JLabel("DATA: " + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        lblDataAtual.setFont(new Font("SansSerif", Font.BOLD, 16));
+        lblDataAtual.setFont(EstiloVisual.fonte(Font.BOLD, 16));
         lblDataAtual.setForeground(Color.WHITE);
         painelSuperior.add(lblDataAtual, BorderLayout.WEST);
 
         JButton btnAtualizar = new JButton("Atualizar");
-        btnAtualizar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        btnAtualizar.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
         btnAtualizar.setToolTipText("Recarregar informações financeiras");
         // Estilização simples para o botão de atualizar
         btnAtualizar.setBackground(new Color(90, 90, 90));
@@ -131,19 +132,19 @@ public class TelaResumoDetalhado extends JPanel {
             BorderFactory.createEmptyBorder(), "SALDO TOTAL",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
             javax.swing.border.TitledBorder.DEFAULT_POSITION,
-            new Font("SansSerif", Font.BOLD, 18), Color.WHITE)
+            EstiloVisual.fonte(Font.BOLD, 18), Color.WHITE)
         );
 
         lblSaldoTotalValor = new JLabel(df.format(0), SwingConstants.LEFT);
-        lblSaldoTotalValor.setFont(new Font("SansSerif", Font.BOLD, 28));
+        lblSaldoTotalValor.setFont(EstiloVisual.fonte(Font.BOLD, 28));
         lblSaldoTotalValor.setForeground(new Color(102, 178, 255));
 
         lblTotalDespesasMesValor = new JLabel("TOTAL DE DESPESAS (mês): " + df.format(0));
-        lblTotalDespesasMesValor.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        lblTotalDespesasMesValor.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         lblTotalDespesasMesValor.setForeground(Color.WHITE);
 
         lblTotalRendaMesValor = new JLabel("TOTAL DE RENDA (mês): " + df.format(0));
-        lblTotalRendaMesValor.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        lblTotalRendaMesValor.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         lblTotalRendaMesValor.setForeground(Color.WHITE);
 
         painelSaldoTotal.add(lblSaldoTotalValor);
@@ -157,11 +158,11 @@ public class TelaResumoDetalhado extends JPanel {
         painelFuturos.setBorder(new EmptyBorder(5,0,5,0));
 
         lblGastosFuturosValor = new JLabel("GASTOS A SEREM DESCONTADOS: " + df.format(0));
-        lblGastosFuturosValor.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        lblGastosFuturosValor.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         lblGastosFuturosValor.setForeground(Color.WHITE);
 
         lblRendaFuturaValor = new JLabel("RENDA A SER RECEBIDA: " + df.format(0));
-        lblRendaFuturaValor.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        lblRendaFuturaValor.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         lblRendaFuturaValor.setForeground(Color.WHITE);
 
         painelFuturos.add(lblGastosFuturosValor);
@@ -175,14 +176,14 @@ public class TelaResumoDetalhado extends JPanel {
             BorderFactory.createEmptyBorder(), "PREVISÃO DE SALDO",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
             javax.swing.border.TitledBorder.DEFAULT_POSITION,
-            new Font("SansSerif", Font.BOLD, 16), Color.WHITE)
+            EstiloVisual.fonte(Font.BOLD, 16), Color.WHITE)
         );
         lblPrevisaoSaldoValor = new JLabel(df.format(0));
-        lblPrevisaoSaldoValor.setFont(new Font("SansSerif", Font.BOLD, 20));
+        lblPrevisaoSaldoValor.setFont(EstiloVisual.fonte(Font.BOLD, 20));
         lblPrevisaoSaldoValor.setForeground(Color.WHITE);
 
         lblPrevisaoStatus = new JLabel("Fechar o mês ...");
-        lblPrevisaoStatus.setFont(new Font("SansSerif", Font.ITALIC, 14));
+        lblPrevisaoStatus.setFont(EstiloVisual.fonte(Font.ITALIC, 14));
 
         painelPrevisao.add(lblPrevisaoSaldoValor);
         painelPrevisao.add(lblPrevisaoStatus);
@@ -195,7 +196,7 @@ public class TelaResumoDetalhado extends JPanel {
             BorderFactory.createEmptyBorder(), "BALANÇO MENSAL",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
             javax.swing.border.TitledBorder.DEFAULT_POSITION,
-            new Font("SansSerif", Font.BOLD, 16), Color.WHITE)
+            EstiloVisual.fonte(Font.BOLD, 16), Color.WHITE)
         );
 
         painelBalancoMensalConteudo = new JPanel();
@@ -222,7 +223,7 @@ public class TelaResumoDetalhado extends JPanel {
         ));
 
         JLabel lblTituloTransacoes = new JLabel("ÚLTIMAS TRANSAÇÕES", SwingConstants.CENTER);
-        lblTituloTransacoes.setFont(new Font("SansSerif", Font.BOLD, 18));
+        lblTituloTransacoes.setFont(EstiloVisual.fonte(Font.BOLD, 18));
         lblTituloTransacoes.setForeground(Color.WHITE);
         coluna.add(lblTituloTransacoes, BorderLayout.NORTH);
 
@@ -233,7 +234,8 @@ public class TelaResumoDetalhado extends JPanel {
             }
         };
         JTable tabelaUltimasTransacoes = new JTable(modeloUltimasTransacoes);
-        tabelaUltimasTransacoes.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        tabelaUltimasTransacoes.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
+        EstiloVisual.estilizarCabecalho(tabelaUltimasTransacoes, new Color(60, 63, 65));
         tabelaUltimasTransacoes.setRowHeight(20);
         tabelaUltimasTransacoes.setOpaque(false); 
         tabelaUltimasTransacoes.setShowGrid(false);
@@ -288,7 +290,7 @@ public class TelaResumoDetalhado extends JPanel {
                 new EmptyBorder(10, 10, 10, 10)
         ));
         JLabel lblTituloRendas = new JLabel("PRINCIPAIS RENDAS DO MÊS", SwingConstants.CENTER);
-        lblTituloRendas.setFont(new Font("SansSerif", Font.BOLD, 16));
+        lblTituloRendas.setFont(EstiloVisual.fonte(Font.BOLD, 16));
         lblTituloRendas.setForeground(Color.WHITE);
         painelRendas.add(lblTituloRendas, BorderLayout.NORTH);
 
@@ -316,7 +318,7 @@ public class TelaResumoDetalhado extends JPanel {
                 new EmptyBorder(10, 10, 10, 10)
         ));
         JLabel lblTituloGastos = new JLabel("PRINCIPAIS GASTOS DO MÊS", SwingConstants.CENTER);
-        lblTituloGastos.setFont(new Font("SansSerif", Font.BOLD, 16));
+        lblTituloGastos.setFont(EstiloVisual.fonte(Font.BOLD, 16));
         lblTituloGastos.setForeground(Color.WHITE);
         painelGastos.add(lblTituloGastos, BorderLayout.NORTH);
 
@@ -445,7 +447,7 @@ public class TelaResumoDetalhado extends JPanel {
 
             double balancoDoMes = totalRendaMesAnterior - totalDespesasMesAnterior;
             JLabel lblBalancoItem = new JLabel(nomeMesAnterior + " - " + df.format(balancoDoMes));
-            lblBalancoItem.setFont(new Font("SansSerif", Font.PLAIN, 13));
+            lblBalancoItem.setFont(EstiloVisual.fonte(Font.PLAIN, 13));
             lblBalancoItem.setForeground(balancoDoMes >= 0 ? new Color(180, 255, 180) : new Color(255, 180, 180));
             painelBalancoMensalConteudo.add(lblBalancoItem);
         }
@@ -539,7 +541,7 @@ public class TelaResumoDetalhado extends JPanel {
         plot.setOutlineVisible(false);
         plot.setShadowPaint(null);
         plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0} ({2})", new DecimalFormat("0.#"), new DecimalFormat("0.#%")));
-        plot.setLabelFont(new Font("SansSerif", Font.PLAIN, 10));
+        plot.setLabelFont(EstiloVisual.fonte(Font.PLAIN, 10));
         plot.setLabelBackgroundPaint(new Color(220, 220, 220, 150));
         plot.setSimpleLabels(true);
         plot.setInteriorGap(0.05);
@@ -555,7 +557,7 @@ public class TelaResumoDetalhado extends JPanel {
             .forEach(entry -> {
                 double percent = (entry.getValue() / totalValorMes) * 100;
                 JLabel lblItem = new JLabel(String.format("%s - %.0f%%", entry.getKey(), percent));
-                lblItem.setFont(new Font("SansSerif", Font.PLAIN, 12));
+                lblItem.setFont(EstiloVisual.fonte(Font.PLAIN, 12));
                 lblItem.setForeground(Color.LIGHT_GRAY);
                 listaContainer.add(lblItem);
             });

@@ -13,7 +13,7 @@ public class TelaCadastrar extends JFrame {
     private JPasswordField senhaField, confirmarSenhaField;
 
     public TelaCadastrar() {
-        setTitle("Criar Nova Conta");
+        setTitle("SpendLess - Criar conta");
         // Aumentar um pouco a altura para acomodar melhor o espaçamento
         setSize(500, 580); 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -40,7 +40,7 @@ public class TelaCadastrar extends JFrame {
 
         // Título
         JLabel lblTitulo = new JLabel("CRIAR CONTA", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 30));
+        lblTitulo.setFont(EstiloVisual.fonte(Font.BOLD, 30));
         lblTitulo.setForeground(Color.WHITE);
         painelFundo.add(lblTitulo, BorderLayout.NORTH);
 
@@ -53,7 +53,7 @@ public class TelaCadastrar extends JFrame {
             "Dados Pessoais",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
             javax.swing.border.TitledBorder.DEFAULT_POSITION,
-            new Font("Segoe UI", Font.BOLD, 16),
+            EstiloVisual.fonte(Font.BOLD, 16),
             Color.LIGHT_GRAY
         ));
 
@@ -171,13 +171,13 @@ public class TelaCadastrar extends JFrame {
 
     private JLabel criarRotulo(String texto) {
         JLabel label = new JLabel(texto);
-        label.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        label.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         label.setForeground(Color.LIGHT_GRAY);
         return label;
     }
 
     private void personalizarCampoTexto(JTextField campo) {
-        campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        campo.setFont(EstiloVisual.fonte(Font.PLAIN, 14));
         campo.setBackground(new Color(60, 63, 65));
         campo.setForeground(Color.WHITE);
         campo.setCaretColor(Color.WHITE);
@@ -188,7 +188,7 @@ public class TelaCadastrar extends JFrame {
     }
 
     private void personalizarBotao(JButton botao, Color background, Color foreground) {
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 14));
         botao.setBackground(background);
         botao.setForeground(foreground);
         botao.setFocusPainted(false);

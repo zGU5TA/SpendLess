@@ -1,5 +1,6 @@
 package com.mycompany.projetoa3.telas.adm;
 
+import com.mycompany.projetoa3.EstiloVisual;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder; // Para adicionar margens
 import java.awt.*;
@@ -14,7 +15,7 @@ public class TelaAdmin extends JPanel {
 
         // Título
         JLabel titulo = new JLabel("Área Administrativa", SwingConstants.CENTER);
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 28)); // Fonte moderna e maior
+        titulo.setFont(EstiloVisual.fonte(Font.BOLD, 28)); // Fonte moderna e maior
         titulo.setForeground(Color.WHITE); // Cor do texto do título
         titulo.setBorder(new EmptyBorder(0, 0, 20, 0)); // Margem inferior para o título
         add(titulo, BorderLayout.NORTH);
@@ -45,7 +46,7 @@ public class TelaAdmin extends JPanel {
 
     private JButton criarBotaoAdmin(String texto, ActionListener listener, String actionCommand) {
         JButton botao = new JButton(texto);
-        botao.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        botao.setFont(EstiloVisual.fonte(Font.BOLD, 16));
         botao.setPreferredSize(new Dimension(280, 60)); // Tamanho maior para os botões
         botao.setBackground(new Color(70, 130, 180)); // Um azul para os botões
         botao.setForeground(Color.WHITE);

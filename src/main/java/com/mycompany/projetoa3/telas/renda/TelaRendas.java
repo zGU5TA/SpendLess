@@ -124,15 +124,15 @@ public class TelaRendas extends JPanel {
         scroll.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
         
         // Botões de Ação
-        JButton btnAdicionar = new JButton("Adicionar Gasto");
+        JButton btnAdicionar = new JButton("Adicionar Renda");
         personalizarBotao(btnAdicionar, new Color(70, 130, 180), new Color(60,120,170));
         btnAdicionar.addActionListener(e -> abrirAdicionarRenda());
 
-        JButton btnEditar = new JButton("Editar Gasto");
+        JButton btnEditar = new JButton("Editar Renda");
         personalizarBotao(btnEditar, new Color(255, 165, 0), new Color(235,145,0)); // Laranja para editar
         btnEditar.addActionListener(e -> editarRendaSelecionada());
 
-        JButton btnExcluir = new JButton("Excluir Gasto");
+        JButton btnExcluir = new JButton("Excluir Renda");
         personalizarBotao(btnExcluir, new Color(220, 20, 60), new Color(200,10,50)); // Vermelho para excluir
         btnExcluir.addActionListener(e -> excluirRendaSelecionada());
 

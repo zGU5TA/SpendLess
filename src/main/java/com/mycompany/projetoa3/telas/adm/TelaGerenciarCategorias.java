@@ -1,6 +1,7 @@
 package com.mycompany.projetoa3.telas.adm;
 
 import com.mycompany.projetoa3.Categoria;
+import com.mycompany.projetoa3.EstiloBotao;
 import com.mycompany.projetoa3.ConexaoDB; // Usado para interagir com o banco
 import com.mycompany.projetoa3.CategoriaDAO; // Se você moveu os métodos para CategoriaDAO
 
@@ -192,16 +193,20 @@ public class TelaGerenciarCategorias extends JPanel {
             BorderFactory.createLineBorder(corFundo.darker(), 1),
             new EmptyBorder(8, 15, 8, 15)
         ));
-         // Efeito Hover
+         // Efeito Hover (só quando o botão está ativo)
         Color originalBackground = botao.getBackground();
         botao.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                botao.setBackground(originalBackground.brighter());
+                if (botao.isEnabled()) {
+                    botao.setBackground(originalBackground.brighter());
+                }
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 botao.setBackground(originalBackground);
             }
         });
+        // Texto legível também quando o botão está desativado (veja EstiloBotao)
+        EstiloBotao.garantirTextoLegivel(botao);
     }
 
     private void configurarTabela() {
@@ -216,7 +221,7 @@ public class TelaGerenciarCategorias extends JPanel {
         JTableHeader header = tabelaCategorias.getTableHeader();
         header.setFont(new Font("Segoe UI", Font.BOLD, 14));
         header.setBackground(new Color(60, 63, 65));
-        header.setForeground(Color.WHITE);
+        header.setForeground(Color.BLACK); // o visual Nimbus pinta o cabeçalho com fundo claro (igual às telas de Gastos e Renda)
         header.setReorderingAllowed(false);
         header.setBorder(BorderFactory.createLineBorder(Color.GRAY));
 
